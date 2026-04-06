@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tulsk — Pitch Deck 2026</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+      :root {
+        --bg: #080315;
+        --bg-card: rgba(255, 255, 255, 0.03);
+        --bg-card-hover: rgba(255, 255, 255, 0.06);
+        --purple: #5d2cbb;
+        --purple-light: #a78bfa;
+        --purple-glow: rgba(93, 44, 187, 0.3);
+        --white: #ffffff;
+        --gray-100: #f3f4f6;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --red-400: #f87171;
+        --green-400: #4ade80;
+        --slide-padding: 80px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        height: 100%;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--white);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        height: 100%;
+        overflow-x: scroll;
+        overflow-y: hidden;
+      }
+
+      /* ── Slide base ── */
+      .slide {
+        width: 100vw;
+        min-width: 100vw;
+        height: 100vh;
+        aspect-ratio: 16 / 9;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--slide-padding);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      /* ── Glow effects ── */
+      .glow-top {
+        position: absolute;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 400px;
+        background: var(--purple);
+        filter: blur(160px);
+        opacity: 0.12;
+        pointer-events: none;
+      }
+      .glow-corner {
+        position: absolute;
+        bottom: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: var(--purple);
+        filter: blur(140px);
+        opacity: 0.08;
+        pointer-events: none;
+      }
+
+      /* ── Typography ── */
+      .slide-number {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-500);
+        letter-spacing: 0.05em;
+      }
+
+      h1 {
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        max-width: 900px;
+      }
+
+      h2 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        max-width: 850px;
+      }
+
+      h3 {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--purple-light);
+        margin-bottom: 12px;
+      }
+
+      .subtitle {
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--gray-300);
+        max-width: 700px;
+        margin-top: 24px;
+      }
+
+      .small-text {
+        font-size: 15px;
+        color: var(--gray-400);
+        line-height: 1.6;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 100px;
+        font-size: 14px;
+        color: var(--gray-300);
+        margin-bottom: 32px;
+        backdrop-filter: blur(8px);
+      }
+      .tag-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green-400);
+      }
+
+      .highlight {
+        color: var(--purple-light);
+      }
+
+      .em-line {
+        font-style: italic;
+        color: var(--gray-400);
+        font-size: 20px;
+        margin-top: 32px;
+        max-width: 700px;
+        line-height: 1.5;
+      }
+
+      .big-stat {
+        font-size: 56px;
+        font-weight: 800;
+        color: var(--purple-light);
+        letter-spacing: -0.02em;
+      }
+
+      /* ── Cards grid ── */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 48px;
+        max-width: 1100px;
+      }
+      .cards-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cards-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 32px;
+        transition: background 0.2s;
+      }
+      .card:hover {
+        background: var(--bg-card-hover);
+      }
+
+      .card p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--gray-400);
+        margin-top: 8px;
+      }
+
+      /* ── Before / After ── */
+      .ba-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 40px;
+        max-width: 1000px;
+      }
+      .ba-item {
+        padding: 24px 28px;
+        border-radius: 12px;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .ba-before {
+        background: rgba(248, 113, 113, 0.06);
+        border: 1px solid rgba(248, 113, 113, 0.15);
+        color: var(--gray-300);
+      }
+      .ba-after {
+        background: rgba(74, 222, 128, 0.06);
+        border: 1px solid rgba(74, 222, 128, 0.15);
+        color: var(--gray-100);
+      }
+      .ba-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+      .ba-before .ba-label {
+        color: var(--red-400);
+      }
+      .ba-after .ba-label {
+        color: var(--green-400);
+      }
+
+      /* ── Flow diagram ── */
+      .flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-top: 40px;
+        max-width: 600px;
+      }
+      .flow-box {
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 20px 28px;
+        width: 100%;
+        text-align: center;
+      }
+      .flow-box h4 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .flow-box p {
+        font-size: 13px;
+        color: var(--gray-400);
+        line-height: 1.4;
+      }
+      .flow-arrow {
+        width: 2px;
+        height: 28px;
+        background: var(--purple);
+        position: relative;
+      }
+      .flow-arrow::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 6px solid var(--purple);
+      }
+
+      /* ── Table ── */
+      .comp-table {
+        width: 100%;
+        max-width: 1100px;
+        margin-top: 40px;
+        border-collapse: collapse;
+      }
+      .comp-table th,
+      .comp-table td {
+        text-align: left;
+        padding: 16px 20px;
+        font-size: 15px;
+        line-height: 1.5;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .comp-table th {
+        font-weight: 600;
+        color: var(--gray-400);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .comp-table td {
+        color: var(--gray-300);
+      }
+      .comp-table tr.tulsk-row td {
+        color: var(--white);
+        font-weight: 600;
+        background: rgba(93, 44, 187, 0.08);
+      }
+
+      /* ── Pricing cards ── */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 48px;
+        max-width: 1000px;
+      }
+      .pricing-card {
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      .pricing-card.featured {
+        border-color: var(--purple);
+        background: rgba(93, 44, 187, 0.06);
+        box-shadow: 0 0 40px var(--purple-glow);
+      }
+      .pricing-card .tier-name {
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--gray-400);
+        margin-bottom: 12px;
+      }
+      .pricing-card .price {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .pricing-card .price-sub {
+        font-size: 15px;
+        color: var(--gray-400);
+        margin-top: 4px;
+        margin-bottom: 24px;
+      }
+      .pricing-card ul {
+        list-style: none;
+        flex: 1;
+      }
+      .pricing-card li {
+        font-size: 15px;
+        color: var(--gray-300);
+        padding: 6px 0;
+        padding-left: 20px;
+        position: relative;
+      }
+      .pricing-card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--purple-light);
+      }
+
+      /* ── Two-col layout ── */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 48px;
+        max-width: 1100px;
+        align-items: start;
+      }
+
+      /* ── Checklist ── */
+      .check-list {
+        list-style: none;
+        margin-top: 24px;
+      }
+      .check-list li {
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--gray-300);
+        padding: 6px 0 6px 28px;
+        position: relative;
+      }
+      .check-list li::before {
+        content: "\2713";
+        position: absolute;
+        left: 0;
+        color: var(--green-400);
+        font-weight: 700;
+      }
+
+      /* ── Bullets ── */
+      .bullets {
+        list-style: none;
+        margin-top: 16px;
+      }
+      .bullets li {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--gray-300);
+        padding: 4px 0 4px 20px;
+        position: relative;
+      }
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 14px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--purple-light);
+      }
+
+      /* ── Use of funds bar ── */
+      .funds-bar {
+        display: flex;
+        height: 40px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 32px;
+        max-width: 800px;
+      }
+      .funds-bar div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: white;
+      }
+      .funds-eng {
+        background: var(--purple);
+        width: 55%;
+      }
+      .funds-gtm {
+        background: #7c3aed;
+        width: 25%;
+      }
+      .funds-ops {
+        background: #4c1d95;
+        width: 15%;
+      }
+      .funds-res {
+        background: #2e1065;
+        width: 5%;
+      }
+      .funds-legend {
+        display: flex;
+        gap: 24px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .funds-legend span {
+        font-size: 14px;
+        color: var(--gray-400);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .funds-legend span::before {
+        content: "";
+        display: block;
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+      }
+      .funds-legend .l-eng::before {
+        background: var(--purple);
+      }
+      .funds-legend .l-gtm::before {
+        background: #7c3aed;
+      }
+      .funds-legend .l-ops::before {
+        background: #4c1d95;
+      }
+      .funds-legend .l-res::before {
+        background: #2e1065;
+      }
+
+      /* ── Cover special ── */
+      .cover-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .cover-center h1 {
+        max-width: 1000px;
+      }
+      .cover-logo {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 40px;
+      }
+      .cover-logo svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* ── Close slide ── */
+      .close-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* ── Slide indicator ── */
+      .slide-nav {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        z-index: 100;
+      }
+      .slide-nav a {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        transition: all 0.3s;
+      }
+      .slide-nav a.active {
+        background: var(--purple-light);
+        transform: scale(1.3);
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 900px) {
+        .slide {
+          padding: 40px;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        h2 {
+          font-size: 32px;
+        }
+        .cards,
+        .cards-2,
+        .cards-4 {
+          grid-template-columns: 1fr;
+        }
+        .two-col {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .ba-grid {
+          grid-template-columns: 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .comp-table {
+          font-size: 13px;
+        }
+      }
+
+      /* ── Print / PDF ── */
+      @media print {
+        html {
+          scroll-snap-type: none;
+        }
+        .slide {
+          page-break-after: always;
+          min-height: 100vh;
+        }
+        .slide-nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Slide Navigation Dots -->
+    <nav class="slide-nav" id="slideNav"></nav>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 1: COVER                               -->
+    <!-- ============================================ -->
+    <section class="slide cover-center" id="s1">
+      <div class="glow-top"></div>
+      <div class="cover-logo">
+        <svg
+          width="160"
+          height="160"
+          viewBox="0 0 160 160"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse
+            cx="79.5"
+            cy="101"
+            rx="31.5"
+            ry="33"
+            transform="rotate(-90 79.5 101)"
+            fill="#F99A1A"
+            style="mix-blend-mode: screen"
+          />
+          <ellipse
+            cx="79.5"
+            cy="59.5"
+            rx="32"
+            ry="33"
+            transform="rotate(-90 79.5 59.5)"
+            fill="#FA53CB"
+            style="mix-blend-mode: screen"
+          />
+        </svg>
+      </div>
+      <div class="tag">
+        <span class="tag-dot"></span> Live in production &middot; 7 languages
+      </div>
+      <h1>The Autonomous<br />Agent Workspace</h1>
+      <p class="subtitle">
+        Your team plus a cluster of AI employees, in one place.<br />
+        They research, execute, and deliver — while you focus on what only you
+        can do.
+      </p>
+      <p class="small-text" style="margin-top: 48px; color: var(--gray-500)">
+        Gary Chu &middot; gary.chu@tulsk.io &middot; tulsk.io
+      </p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 2: PROBLEM                              -->
+    <!-- ============================================ -->
+    <section class="slide" id="s2">
+      <div class="glow-corner"></div>
+      <span class="slide-number">02</span>
+      <h2>You're still doing the work<br />AI should handle.</h2>
+      <p class="subtitle">Three things every AI power user does every week.</p>
+
+      <div class="ba-grid">
+        <div class="ba-item ba-before">
+          <div class="ba-label">Before</div>
+          You asked Claude for a competitor analysis. You got a framework with
+          blanks. You filled them in yourself.
+        </div>
+        <div class="ba-item ba-after">
+          <div class="ba-label">After</div>
+          Someone researched the whole market while you slept. Report's ready.
+        </div>
+
+        <div class="ba-item ba-before">
+          <div class="ba-label">Before</div>
+          You wrote the perfect prompt. Read halfway through the answer. Had to
+          continue it yourself.
+        </div>
+        <div class="ba-item ba-after">
+          <div class="ba-label">After</div>
+          Someone did the whole job — not just answered the question.
+        </div>
+
+        <div class="ba-item ba-before">
+          <div class="ba-label">Before</div>
+          You pasted your brand guidelines into the chat. Again. Fourth time
+          this week.
+        </div>
+        <div class="ba-item ba-after">
+          <div class="ba-label">After</div>
+          Your marketing person already knows everything. Just give the task.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 3: INSIGHT                              -->
+    <!-- ============================================ -->
+    <section class="slide" id="s3">
+      <div class="glow-top"></div>
+      <span class="slide-number">03</span>
+      <h2>
+        An AI assistant lives in a chat window.<br />An AI coworker needs
+        <span class="highlight">a workspace</span>.
+      </h2>
+
+      <div class="cards" style="margin-top: 48px">
+        <div class="card">
+          <h3>State</h3>
+          <p>
+            Agents remember what they did yesterday, last week, on this task.
+            Persistent memory, persistent files, persistent persona.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <p>
+            Browser, shell, web search, filesystem, and 51+ project tools via
+            MCP. The agent opens the page, clicks the button, reads the doc,
+            posts the comment.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Teammates</h3>
+          <p>
+            Agents delegate to each other, get reviewed by humans, operate
+            async, post back to the same comment thread you're already in.
+          </p>
+        </div>
+      </div>
+
+      <p class="em-line">
+        "An LLM in a chat box is a brain in a jar. Tulsk gives it a body."
+      </p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 4: PRODUCT — THREE LAYERS               -->
+    <!-- ============================================ -->
+    <section class="slide" id="s4">
+      <div class="glow-corner"></div>
+      <span class="slide-number">04</span>
+      <div class="tag"><span class="tag-dot"></span> Shipping today</div>
+      <h2>Three layers, one workspace.</h2>
+
+      <div class="cards" style="margin-top: 40px">
+        <div class="card">
+          <h3>EMA</h3>
+          <p
+            style="font-size: 13px; color: var(--gray-500); margin-bottom: 8px"
+          >
+            Your AI workspace manager
+          </p>
+          <p>
+            Persistent chat. Persistent memory. 51+ tools via MCP. Orchestrates
+            your entire AI team. Talk to EMA like a senior PM.
+          </p>
+        </div>
+        <div
+          class="card"
+          style="
+            border-color: var(--purple);
+            box-shadow: 0 0 30px var(--purple-glow);
+          "
+        >
+          <h3>OpenClaw</h3>
+          <p
+            style="font-size: 13px; color: var(--gray-500); margin-bottom: 8px"
+          >
+            Your AI employee team
+          </p>
+          <p>
+            Each cluster hosts up to 6 employees on dedicated infrastructure.
+            Own browser, shell, web search, filesystem. Own persona, skills,
+            budget, schedule.
+          </p>
+        </div>
+        <div class="card">
+          <h3>ClawHub + MCP</h3>
+          <p
+            style="font-size: 13px; color: var(--gray-500); margin-bottom: 8px"
+          >
+            The ecosystem layer
+          </p>
+          <p>
+            Skills marketplace. 51+ tools via MCP protocol. Claude Desktop,
+            Cursor, and any MCP client can drive Tulsk. Plus 100+ integrations
+            via Composio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 5: ARCHITECTURE FLOW                    -->
+    <!-- ============================================ -->
+    <section class="slide" id="s5">
+      <span class="slide-number">05</span>
+      <div class="two-col">
+        <div>
+          <h2 style="font-size: 36px">
+            From conversation<br />to completed work.
+          </h2>
+          <p class="subtitle" style="font-size: 17px">
+            End-to-end. All in production today.
+          </p>
+          <div class="flow" style="margin-top: 32px">
+            <div class="flow-box">
+              <h4>User</h4>
+              <p>"Research 5 competitors, draft GTM positioning"</p>
+            </div>
+            <div class="flow-arrow"></div>
+            <div class="flow-box">
+              <h4>EMA Chat</h4>
+              <p>Memory + context + 51 MCP tools</p>
+            </div>
+            <div class="flow-arrow"></div>
+            <div class="flow-box">
+              <h4>Agent Queue</h4>
+              <p>Approvals, budget check, context snapshot</p>
+            </div>
+            <div class="flow-arrow"></div>
+            <div class="flow-box" style="border-color: var(--purple)">
+              <h4>OpenClaw Cluster</h4>
+              <p>
+                6 employees &middot; browser + shell + web &middot; delegation
+              </p>
+            </div>
+            <div class="flow-arrow"></div>
+            <div class="flow-box">
+              <h4>Results</h4>
+              <p>Comment on task, push to EMA chat, cost tracked</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top: 16px">What nobody else has</h3>
+          <ul class="bullets">
+            <li>Multi-agent clusters on Hetzner (~$39/mo for 6 employees)</li>
+            <li>Agent-to-agent delegation with audit trails (max depth 3)</li>
+            <li>Approval gates for sensitive actions</li>
+            <li>Per-agent monthly budgets with auto-pause</li>
+            <li>Session-aware memory per task</li>
+            <li>Config versioning + rollback for personas</li>
+            <li>Native subagents for parallel work</li>
+            <li>51+ MCP tools across 8 tiers including full PMBOK</li>
+            <li>7 locales live (EN, FR, JP, KO, ES, ZH-CN, ZH-TW)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 6: WHY NOW                              -->
+    <!-- ============================================ -->
+    <section class="slide" id="s6">
+      <div class="glow-top"></div>
+      <span class="slide-number">06</span>
+      <h2>Why this couldn't exist<br />18 months ago.</h2>
+
+      <div class="cards cards-4" style="margin-top: 48px; max-width: 1000px">
+        <div class="card">
+          <h3>Reasoning that holds</h3>
+          <p>
+            Claude 4.6, GPT-5, Gemini 2.5 can complete multi-step workflows
+            without falling off the rails. This wasn't true in 2024.
+          </p>
+        </div>
+        <div class="card">
+          <h3>MCP is the standard</h3>
+          <p>
+            Model Context Protocol (Anthropic, late 2024) became the default
+            agent interop layer. Tulsk's 51+ tools are already MCP-native.
+          </p>
+        </div>
+        <div class="card">
+          <h3>VPS is cheap enough</h3>
+          <p>
+            $39/mo for a 6-slot Hetzner cluster = $6.50 per AI employee per
+            month. In 2023, 5x that. The unit economics of "give every agent a
+            real computer" finally work.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Market felt the pain</h3>
+          <p>
+            Every AI chat user has hit the "half-finished answer" wall. The
+            willingness to pay for execution — not just chat — is real for the
+            first time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 7: COMPETITION                          -->
+    <!-- ============================================ -->
+    <section class="slide" id="s7">
+      <div class="glow-corner"></div>
+      <span class="slide-number">07</span>
+      <h2>
+        Nobody else has an agent-native workspace<br />with a real runtime.
+      </h2>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>What they are</th>
+            <th>What they're missing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Linear</strong></td>
+            <td>
+              Modern issue tracker, keyboard-first PM for engineering teams.
+              Best-in-class UX.
+            </td>
+            <td>
+              No agent runtime, no autonomous execution. Humans do all the work;
+              Linear organizes it.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Multica</strong></td>
+            <td>
+              Open-source human+agent workspace for coding teams. Board-based.
+              Self-hostable. Works with Claude Code + Codex.
+            </td>
+            <td>
+              Dev-focused (coding agents only). No managed runtime, no general
+              knowledge-work agents, no MCP interop, no skills marketplace.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Paperclip</strong></td>
+            <td>
+              Open-source orchestration for "zero-human companies." Org charts,
+              governance, per-agent budgets, approval gates. Works with any
+              agent runtime.
+            </td>
+            <td>
+              No managed runtime (BYOA). No human collaboration layer. No
+              workspace UI for human+agent teams. "Zero-human" framing excludes
+              the collaborative use case.
+            </td>
+          </tr>
+          <tr class="tulsk-row">
+            <td><strong>Tulsk</strong></td>
+            <td>
+              Autonomous agent workspace. Managed multi-agent runtime. 51+ tools
+              via MCP. Skills marketplace. 7 locales.
+            </td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="em-line" style="margin-top: 32px">
+        "Tulsk is the first workspace that treats AI agents as coworkers, not
+        features."
+      </p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 8: BUSINESS MODEL                       -->
+    <!-- ============================================ -->
+    <section class="slide" id="s8">
+      <div class="glow-top"></div>
+      <span class="slide-number">08</span>
+      <h2>
+        Stop paying for seats.<br />Start paying
+        <span class="highlight">salary</span>.
+      </h2>
+      <p class="subtitle" style="max-width: 650px">
+        "Tulsk isn't a SaaS subscription. It's hiring AI employees. You pay
+        salary, not server rent."
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="tier-name">Free</div>
+          <div class="price">$0</div>
+          <div class="price-sub">The manager, no team</div>
+          <ul>
+            <li>Unlimited EMA chat</li>
+            <li>Projects, tasks, comments</li>
+            <li>MCP server access</li>
+            <li>Evaluate without commitment</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="tier-name">Team</div>
+          <div class="price">
+            $49<span
+              style="font-size: 20px; font-weight: 400; color: var(--gray-400)"
+              >/mo</span
+            >
+          </div>
+          <div class="price-sub">per team &middot; 1-6 AI employees each</div>
+          <ul>
+            <li>Dedicated cloud container per team</li>
+            <li>Browser, shell, web search, filesystem</li>
+            <li>Monthly work allowance included</li>
+            <li>Shared overtime wallet across teams</li>
+            <li>Add more teams anytime, self-serve</li>
+            <li>Custom persona + skills per employee</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card">
+          <div class="tier-name">Enterprise</div>
+          <div class="price">Custom</div>
+          <div class="price-sub">Services bundle, not a count gate</div>
+          <ul>
+            <li>Everything in Team</li>
+            <li>Custom skill packs</li>
+            <li>Custom orchestration flows</li>
+            <li>Onboarding services + SLA</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="small-text" style="margin-top: 24px; max-width: 700px">
+        Users see "Marketing Team — $49/mo" and "Tasks handled: 247" on their
+        invoice. They never see "agent," "token," or "cluster." Phase 1 of 3 —
+        future phases move to task-based and outcome-based metering.
+      </p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 9: WHAT'S SHIPPING + TRACTION            -->
+    <!-- ============================================ -->
+    <section class="slide" id="s9">
+      <span class="slide-number">09</span>
+      <div class="two-col">
+        <div>
+          <h2 style="font-size: 36px">Full stack,<br />already shipping.</h2>
+          <ul class="check-list" style="margin-top: 32px">
+            <li>EMA chat with persistent memory + 51 MCP tools</li>
+            <li>OpenClaw multi-agent clusters on Hetzner</li>
+            <li>MCP server live at tulsk.io/api/mcp/sse</li>
+            <li>Agent Builder visual canvas + ClawHub skills</li>
+            <li>Composio integrations (100+ apps, OAuth)</li>
+            <li>
+              Enterprise PMBOK: change requests, risks, quality, budgets, retros
+            </li>
+            <li>Stripe billing, cost tracking, budget management</li>
+            <li>7 locales live: EN, FR, JP, KO, ES, ZH-CN, ZH-TW</li>
+            <li>Nextra docs + marketing in all 7 locales</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="color: var(--white); font-size: 20px; margin-bottom: 24px">
+            Early traction
+          </h3>
+          <div class="card" style="margin-bottom: 16px; padding: 24px">
+            <p
+              style="
+                font-size: 36px;
+                font-weight: 800;
+                color: var(--purple-light);
+                margin: 0;
+              "
+            >
+              __
+            </p>
+            <p style="margin-top: 4px">Active workspaces</p>
+          </div>
+          <div class="card" style="margin-bottom: 16px; padding: 24px">
+            <p
+              style="
+                font-size: 36px;
+                font-weight: 800;
+                color: var(--purple-light);
+                margin: 0;
+              "
+            >
+              __
+            </p>
+            <p style="margin-top: 4px">Agent runs executed</p>
+          </div>
+          <div class="card" style="margin-bottom: 16px; padding: 24px">
+            <p
+              style="
+                font-size: 36px;
+                font-weight: 800;
+                color: var(--purple-light);
+                margin: 0;
+              "
+            >
+              __
+            </p>
+            <p style="margin-top: 4px">Tasks handled by agents</p>
+          </div>
+          <p class="small-text" style="margin-top: 16px">
+            Fill these with real numbers before showing to investors. Small
+            honest numbers &gt; big fabricated ones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 10: TEAM                                 -->
+    <!-- ============================================ -->
+    <section class="slide" id="s10">
+      <div class="glow-corner"></div>
+      <span class="slide-number">10</span>
+      <h2>The team.</h2>
+      <p class="subtitle">
+        Product, engineering, and growth — shipping from Taipei and Singapore.
+      </p>
+
+      <div class="cards" style="margin-top: 48px">
+        <div class="card" style="text-align: center; padding: 40px 32px">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              border-radius: 50%;
+              background: linear-gradient(135deg, var(--purple), #7c3aed);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              margin: 0 auto 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 28px;
+              font-weight: 700;
+              color: white;
+            "
+          >
+            K
+          </div>
+          <h3 style="color: var(--white)">kevin.ong</h3>
+          <p style="color: var(--gray-400); font-size: 14px">
+            Co-founder / Product
+          </p>
+          <p style="margin-top: 12px">
+            Product builder at the intersection of AI and Creator Economy.
+            Golden Pin + Braun Design Award winner. TEDxTainan design lead.
+            Based in Taipei.
+          </p>
+          <p style="margin-top: 8px; font-size: 13px">
+            <a
+              href="https://linkedin.com/in/ongweiyee"
+              style="color: var(--purple-light); text-decoration: none"
+              >LinkedIn &rarr;</a
+            >
+          </p>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 32px">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              border-radius: 50%;
+              background: linear-gradient(135deg, var(--purple), #7c3aed);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              margin: 0 auto 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 28px;
+              font-weight: 700;
+              color: white;
+            "
+          >
+            M
+          </div>
+          <h3 style="color: var(--white)">Max Li</h3>
+          <p style="color: var(--gray-400); font-size: 14px">
+            Co-founder / Engineering
+          </p>
+          <p style="margin-top: 12px">
+            Full-stack engineer, ex-Ahrefs. Shipped 24 products in 12 months.
+            Open-source contributor. Deep expertise in React, TypeScript, AI
+            agents, and Hetzner infrastructure. Based in Singapore.
+          </p>
+          <p style="margin-top: 8px; font-size: 13px">
+            <a
+              href="https://linkedin.com/in/maxlibin"
+              style="color: var(--purple-light); text-decoration: none"
+              >LinkedIn &rarr;</a
+            >
+          </p>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 32px">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              border-radius: 50%;
+              background: linear-gradient(135deg, var(--purple), #7c3aed);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              margin: 0 auto 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 28px;
+              font-weight: 700;
+              color: white;
+            "
+          >
+            G
+          </div>
+          <h3 style="color: var(--white)">Gary Chu</h3>
+          <p style="color: var(--gray-400); font-size: 14px">Growth</p>
+          <p style="margin-top: 12px">
+            Business development and go-to-market strategy. Drives partnerships,
+            investor relations, and international expansion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 11: THE ASK                              -->
+    <!-- ============================================ -->
+    <section class="slide" id="s11">
+      <div class="glow-top"></div>
+      <span class="slide-number">11</span>
+      <h2>The ask.</h2>
+
+      <div class="two-col" style="margin-top: 32px">
+        <div>
+          <p class="big-stat">$___</p>
+          <p class="small-text" style="margin-top: 8px">
+            Pre-seed / seed — fill in real amount
+          </p>
+
+          <div class="funds-bar" style="margin-top: 32px">
+            <div class="funds-eng">55%</div>
+            <div class="funds-gtm">25%</div>
+            <div class="funds-ops">15%</div>
+            <div class="funds-res">5%</div>
+          </div>
+          <div class="funds-legend">
+            <span class="l-eng">Engineering</span>
+            <span class="l-gtm">Go-to-market</span>
+            <span class="l-ops">Infrastructure</span>
+            <span class="l-res">Reserve</span>
+          </div>
+        </div>
+        <div>
+          <h3>Use of funds</h3>
+          <ul class="bullets">
+            <li>
+              <strong>Engineering (55%)</strong> — OpenClaw multi-tenancy,
+              outcome-based pricing (Stripe + credits), ClawHub marketplace
+              launch, MCP tool expansion
+            </li>
+            <li>
+              <strong>Go-to-market (25%)</strong> — Content engine (7 locales),
+              MCP ecosystem developer evangelism, Lifetime Deal upgrade motion
+            </li>
+            <li>
+              <strong>Infra + ops (15%)</strong> — Hetzner scaling,
+              observability, legal basics
+            </li>
+            <li><strong>Reserve (5%)</strong> — Runway cushion</li>
+          </ul>
+
+          <h3 style="margin-top: 32px">12-month milestones</h3>
+          <ul class="bullets">
+            <li>__ active workspaces</li>
+            <li>__ paying team subscriptions</li>
+            <li>$__ MRR</li>
+            <li>__ public ClawHub skills</li>
+            <li>Outcome-based pricing live (Phase 1)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 12: CLOSE                                -->
+    <!-- ============================================ -->
+    <section class="slide close-center" id="s12">
+      <div class="glow-top"></div>
+      <div class="cover-logo" style="margin-bottom: 40px">
+        <svg
+          width="160"
+          height="160"
+          viewBox="0 0 160 160"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse
+            cx="79.5"
+            cy="101"
+            rx="31.5"
+            ry="33"
+            transform="rotate(-90 79.5 101)"
+            fill="#F99A1A"
+            style="mix-blend-mode: screen"
+          />
+          <ellipse
+            cx="79.5"
+            cy="59.5"
+            rx="32"
+            ry="33"
+            transform="rotate(-90 79.5 59.5)"
+            fill="#FA53CB"
+            style="mix-blend-mode: screen"
+          />
+        </svg>
+      </div>
+      <h1 style="font-size: 56px">
+        Your first hire<br />shouldn't be a person.
+      </h1>
+      <p class="subtitle" style="text-align: center; margin-top: 32px">
+        Tulsk is the autonomous agent workspace.<br />
+        Managed runtime. MCP protocol. Skills marketplace. Live in 7 languages.
+      </p>
+      <div style="margin-top: 48px">
+        <p class="small-text">tulsk.io</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- JS: Keyboard nav + slide indicators            -->
+    <!-- ============================================ -->
+    <script>
+      (function () {
+        const slides = document.querySelectorAll(".slide");
+        const nav = document.getElementById("slideNav");
+
+        // Build nav dots
+        slides.forEach((_, i) => {
+          const a = document.createElement("a");
+          a.href = "#s" + (i + 1);
+          nav.appendChild(a);
+        });
+
+        // Update active dot on scroll
+        const dots = nav.querySelectorAll("a");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = Array.from(slides).indexOf(entry.target);
+                dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+
+        slides.forEach((s) => observer.observe(s));
+
+        // Keyboard navigation (horizontal)
+        document.addEventListener("keydown", (e) => {
+          const current = Array.from(slides).findIndex((s) => {
+            const r = s.getBoundingClientRect();
+            return r.left >= -100 && r.left < window.innerWidth / 2;
+          });
+          if (
+            e.key === "ArrowRight" ||
+            e.key === "ArrowDown" ||
+            e.key === " "
+          ) {
+            e.preventDefault();
+            const next = Math.min(current + 1, slides.length - 1);
+            slides[next].scrollIntoView({
+              behavior: "smooth",
+              inline: "start",
+            });
+          }
+          if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const prev = Math.max(current - 1, 0);
+            slides[prev].scrollIntoView({
+              behavior: "smooth",
+              inline: "start",
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
